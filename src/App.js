@@ -1,4 +1,4 @@
-
+import React, { useState } from 'react';
 import Input from './components/Input/indexInput';
 import Button from './components/Button/indexButton';
 import { Container, Content, Row } from './styles';
@@ -7,7 +7,6 @@ const App = () => {
   const [expression, setExpression] = useState('');
   const [result, setResult] = useState('');
 
-  // Limpa tudo
   const handleOnClear = () => {
     setExpression('');
     setResult('');
@@ -35,14 +34,8 @@ const App = () => {
   const handleEquals = () => {
     if (!expression) return;
     try {
-      // eslint-disable-next-line no-eval
-      // Substitui vírgula por ponto para decimais
-      // Substitui x por *
-      // Remove operadores inválidos no final
       let exp = expression.replace(/,/g, '.').replace(/x/g, '*');
       exp = exp.replace(/([+\-*/.])$/, '');
-      // Avalia
-      // eslint-disable-next-line no-eval
       const evalResult = eval(exp);
       setResult(evalResult);
     } catch {
